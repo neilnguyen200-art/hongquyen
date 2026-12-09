@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HONG QUYEN CAKE - Phụ Liệu Bánh Kem | hongquyen.com</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eefaf1',
+                            100: '#d5f2dd',
+                            200: '#aee5be',
+                            500: '#228B22',
+                            600: '#1E8449',
+                            700: '#17693a',
+                            800: '#12532e',
+                            900: '#0d3d22',
+                        },
+                        cream: '#FDFBF7',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B48A1E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #1f2937;
+        }
+        /* Smooth transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand Name -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Custom SVG Logo mô phỏng chính xác logo HONG QUYEN CAKE -->
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 drop-shadow-sm" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <path id="bottomArc" d="M 16,65 A 45,45 0 0,0 104,65" />
+                        </defs>
+                        <!-- Vòng tròn xanh lá ngoài -->
+                        <circle cx="60" cy="60" r="56" fill="#228B22" />
+                        <!-- Vòng tròn trắng bên trong -->
+                        <circle cx="60" cy="54" r="39" fill="#FFFFFF" />
+                        <!-- Biểu tượng bàn tay giơ ngón cái (Thumbs-up) màu xanh lá viền trắng -->
+                        <g transform="translate(33, 24) scale(0.9)">
+                            <path d="M26 30 V13 C26 8 30 5 34 5 C37 5 39 8 39 12 L37 25 H50 C54 25 57 28 56 32 L53 49 C52 53 49 56 45 56 H24 C20 56 18 53 18 49 V33 C18 31 20 30 22 30 H26 Z" fill="#228B22" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                            <rect x="6" y="30" width="11" height="26" rx="3" fill="#228B22" stroke="#FFFFFF" stroke-width="2.5"/>
+                        </g>
+                        <!-- Dòng chữ HONG QUYEN CAKE uốn cong phía dưới -->
+                        <text fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="1.2" font-family="Inter, sans-serif">
+                            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">HONG QUYEN CAKE</textPath>
+                        </text>
+                    </svg>
+                    <div>
+                        <h1 id="nav-store-name" class="text-lg sm:text-xl font-extrabold text-brand-700 leading-tight tracking-tight">HONG QUYEN CAKE</h1>
+                        <p class="text-xs text-gray-500 font-medium">Phụ Liệu Bánh Kem • hongquyen.com</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">Trang Chủ</button>
+                    <button onclick="navigateTo('products')" data-nav="products" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">Sản Phẩm</button>
+                    <button onclick="navigateTo('loyalty')" data-nav="loyalty" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                        <i class="fa-solid fa-crown text-gold-500 mr-1"></i>Tích Điểm
+                    </button>
+                    <button onclick="navigateTo('news')" data-nav="news" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">Tin Tức</button>
+                    <button onclick="navigateTo('notifications')" data-nav="notifications" class="nav-btn relative px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                        <i class="fa-regular fa-bell mr-1"></i>Thông Báo
+                        <span id="nav-notif-badge" class="hidden absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">0</span>
+                    </button>
+                    <button onclick="navigateTo('history')" data-nav="history" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition">Lịch Sử</button>
+                </nav>
+
+                <!-- Right Actions (Auth & Admin) -->
+                <div class="hidden lg:flex items-center space-x-2">
+                    <button id="nav-admin-btn" onclick="navigateTo('admin')" class="hidden px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> Quản Trị
+                    </button>
+                    <div id="nav-auth-area">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center space-x-2">
+                    <button onclick="navigateTo('notifications')" class="relative p-2.5 text-gray-600 hover:text-brand-600 rounded-lg">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span id="mobile-notif-badge" class="hidden absolute top-1 right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Trang Chủ</button>
+            <button onclick="navigateTo('products'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Sản Phẩm</button>
+            <button onclick="navigateTo('loyalty'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Tích Điểm & Đổi Quà</button>
+            <button onclick="navigateTo('news'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Tin Tức & Sự Kiện</button>
+            <button onclick="navigateTo('notifications'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Thông Báo</button>
+            <button onclick="navigateTo('history'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-50">Lịch Sử Mua Hàng</button>
+            <button id="mobile-admin-btn" onclick="navigateTo('admin'); toggleMobileMenu()" class="hidden block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-amber-700 bg-amber-50">Trang Quản Trị (Chủ Tiệm)</button>
+            <div id="mobile-auth-area" class="pt-2 border-t border-gray-100"></div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== 1. TRANG CHỦ (HOME) ==================== -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 28px 28px;"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-brand-100 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-star text-gold-400"></i> Tổng Kho Phụ Liệu Bánh Kem Chính Hãng
+                            </span>
+                            <h2 id="hero-title" class="text-3xl sm:text-5xl font-extrabold leading-tight">
+                                Phụ Liệu Bánh Kem Chuyên Nghiệp - Nâng Tầm Tác Phẩm Của Bạn
+                            </h2>
+                            <p id="hero-subtitle" class="text-brand-100 text-base sm:text-lg leading-relaxed">
+                                Cung cấp đầy đủ hộp bánh kem, đế bánh, kem trang trí, nến và dụng cụ làm bánh cao cấp. Mua sắm tại cửa hàng & tích điểm đổi quà siêu hấp dẫn!
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigateTo('products')" class="px-6 py-3.5 rounded-xl bg-white text-brand-700 font-bold hover:bg-brand-50 shadow-lg transition flex items-center gap-2">
+                                    Khám Phá Sản Phẩm <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button onclick="navigateTo('loyalty')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-gift"></i> Tích Điểm Đổi Quà
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex justify-center">
+                            <div class="relative bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl max-w-md w-full">
+                                <img src="https://placehold.co/600x420/1E8449/FFFFFF?text=HONG+QUYEN+CAKE%0APhu+Lieu+Banh+Kem" alt="Phụ liệu bánh kem Hong Quyen Cake" class="rounded-2xl w-full h-64 object-cover shadow-md">
+                                <div class="mt-4 flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-green-400 animate-pulse"></span>
+                                        <span class="font-semibold">Sẵn hàng số lượng lớn</span>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs">Giá Sỉ & Lẻ Tốt Nhất</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu chuyện thương hiệu & Nguyên liệu (Phong cách Hồng Trà Ngô Gia) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Về Chúng Tôi</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">HONG QUYEN CAKE</h3>
+                    <div class="w-16 h-1 bg-brand-500 mx-auto mt-3 rounded-full"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-brand-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-800 mb-3">CÂU CHUYỆN THƯƠNG HIỆU</h4>
+                        <p id="cms-brand-story" class="text-gray-600 leading-relaxed text-sm sm:text-base"></p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-brand-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-800 mb-3">NGUYÊN LIỆU & QUY TRÌNH CHỌN LỌC</h4>
+                        <p id="cms-ingredients-story" class="text-gray-600 leading-relaxed text-sm sm:text-base"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured - Sản phẩm HOT / Được mua nhiều nhất -->
+            <div class="bg-white py-16 border-y border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-red-500 font-bold text-xs uppercase tracking-widest"><i class="fa-solid fa-fire mr-1"></i>Featured</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">Sản Phẩm HOT & Mua Nhiều Nhất</h3>
+                        </div>
+                        <button onclick="navigateTo('products')" class="text-brand-600 font-bold text-sm hover:text-brand-800 flex items-center gap-1">
+                            Xem tất cả sản phẩm <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="home-featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực Tích Điểm, Đổi Quà & Ưu Đãi (Phong cách McDonald's) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="bg-gradient-to-r from-amber-500 via-gold-500 to-yellow-500 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+                    <div class="grid md:grid-cols-3 gap-8 items-center relative z-10">
+                        <div class="md:col-span-2 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Thành Viên HONG QUYEN CAKE</span>
+                            <h3 class="text-2xl sm:text-4xl font-extrabold leading-tight">Tích Điểm, Đổi Quà & Ưu Đãi Độc Quyền</h3>
+                            <p class="text-amber-50 text-sm sm:text-base max-w-xl">
+                                Đăng ký tài khoản thành viên miễn phí ngay hôm nay! Mỗi lần mua phụ liệu tại cửa hàng, chủ tiệm sẽ tích điểm trực tiếp vào tài khoản của bạn. Lên hạng Bạc, Vàng, VIP và đổi ngay hàng loạt voucher giảm giá hấp dẫn.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="navigateTo('loyalty')" class="px-6 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-bold shadow-md transition">
+                                    Xem Quà Đổi Điểm Ngay
+                                </button>
+                                <button onclick="openAuthModal('register')" class="px-6 py-3 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-bold shadow-md transition">
+                                    Đăng Ký Thành Viên
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-6 text-center w-full max-w-xs">
+                                <i class="fa-solid fa-crown text-5xl text-yellow-200 mb-3"></i>
+                                <p class="font-extrabold text-xl">Tích điểm dễ dàng</p>
+                                <p id="home-point-rate-text" class="text-sm text-amber-100 mt-1">10.000đ = 1 Điểm thưởng</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tin tức & Sự kiện khuyến mãi -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Cập Nhật Mới Nhất</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">Tin Tức & Sự Kiện Khuyến Mãi</h3>
+                    </div>
+                    <button onclick="navigateTo('news')" class="text-brand-600 font-bold text-sm hover:text-brand-800 flex items-center gap-1">
+                        Xem tất cả bài viết <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+                <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TRANG SẢN PHẨM (PRODUCTS) ==================== -->
+        <section id="page-products" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Danh Mục Phụ Liệu Bánh Kem</h2>
+                <p class="text-gray-500 text-sm mt-1">Chọn lọc những sản phẩm chất lượng cao, mẫu mã đa dạng cho tiệm bánh của bạn.</p>
+            </div>
+
+            <!-- Search & Category Filters -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-8 space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="product-search-input" oninput="renderProductsPage()" placeholder="Tìm kiếm hộp bánh kem, đế bánh, kem topping, nến sinh nhật..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm">
+                </div>
+                <div id="product-category-filters" class="flex flex-wrap gap-2">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. TRANG TÍCH ĐIỂM & ĐỔI QUÀ (LOYALTY) ==================== -->
+        <section id="page-loyalty" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Tích Điểm & Đổi Quà Thành Viên</h2>
+                <p class="text-gray-500 text-sm mt-1">Tích lũy điểm mỗi khi mua hàng tại HONG QUYEN CAKE để lên hạng và nhận ưu đãi.</p>
+            </div>
+
+            <!-- Member Card Area -->
+            <div id="loyalty-member-area" class="mb-10">
+                <!-- Rendered by JS based on auth state -->
+            </div>
+
+            <!-- Rewards Catalog -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-gift text-gold-500"></i> Kho Quà Tặng & Voucher Đổi Điểm
+                </h3>
+                <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- My Redeemed Vouchers -->
+            <div id="my-vouchers-section" class="hidden">
+                <h3 class="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-ticket text-brand-600"></i> Kho Voucher Của Bạn
+                </h3>
+                <div id="my-vouchers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. TRANG TIN TỨC (NEWS) ==================== -->
+        <section id="page-news" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Tin Tức & Khuyến Mãi</h2>
+                <p class="text-gray-500 text-sm mt-1">Cập nhật các chương trình ưu đãi, sản phẩm mới và bí quyết làm bánh từ HONG QUYEN CAKE.</p>
+            </div>
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. TRANG THÔNG BÁO (NOTIFICATIONS) ==================== -->
+        <section id="page-notifications" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Thông Báo Của Bạn</h2>
+                    <p class="text-gray-500 text-sm mt-1">Cập nhật khuyến mãi, lịch sử cộng điểm và gợi ý riêng từ cửa hàng.</p>
+                </div>
+                <button onclick="markAllNotificationsRead()" class="px-4 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-sm font-bold transition">
+                    <i class="fa-solid fa-check-double mr-1"></i> Đánh dấu tất cả đã đọc
+                </button>
+            </div>
+            <div id="notifications-list" class="space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 6. TRANG LỊCH SỬ MUA HÀNG & GỢI Ý (HISTORY) ==================== -->
+        <section id="page-history" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Lịch Sử Mua Hàng & Gợi Ý Thông Minh</h2>
+                <p class="text-gray-500 text-sm mt-1">Theo dõi chi tiết các sản phẩm bạn đã mua tại cửa hàng và nhận gợi ý sản phẩm phù hợp.</p>
+            </div>
+            <div id="history-content-area">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 7. TRANG QUẢN TRỊ CHỦ TIỆM (ADMIN CMS) ==================== -->
+        <section id="page-admin" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-gray-900 text-white p-6 rounded-2xl shadow-md">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hệ Thống Quản Trị Toàn Quyền (CMS)</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Quản Lý Cửa Hàng HONG QUYEN CAKE</h2>
+                </div>
+                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition">
+                    <i class="fa-solid fa-eye mr-1"></i> Xem Trang Khách Hàng
+                </button>
+            </div>
+
+            <!-- Admin Tabs Navigation -->
+            <div class="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-gray-200">
+                <button onclick="switchAdminTab('dashboard')" data-admintab="dashboard" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white transition"><i class="fa-solid fa-chart-pie mr-1.5"></i>Tổng Quan</button>
+                <button onclick="switchAdminTab('customers')" data-admintab="customers" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-users mr-1.5"></i>Khách Hàng & Tích Điểm</button>
+                <button onclick="switchAdminTab('notify')" data-admintab="notify" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-bullhorn mr-1.5"></i>Gửi Thông Báo Sale</button>
+                <button onclick="switchAdminTab('products')" data-admintab="products" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-box-open mr-1.5"></i>Sản Phẩm</button>
+                <button onclick="switchAdminTab('news')" data-admintab="news" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-newspaper mr-1.5"></i>Bài Viết / Tin Tức</button>
+                <button onclick="switchAdminTab('rewards')" data-admintab="rewards" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-gift mr-1.5"></i>Quà Đổi Điểm</button>
+                <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition"><i class="fa-solid fa-sliders mr-1.5"></i>Chỉnh Sửa Web (CMS)</button>
+            </div>
+
+            <!-- Admin Tab Content Container -->
+            <div id="admin-tab-content">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gray-900 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 id="footer-store-name" class="text-white text-lg font-extrabold mb-3">HONG QUYEN CAKE</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        Chuyên cung cấp sỉ & lẻ phụ liệu bánh kem, hộp bánh, đế bánh, kem trang trí và dụng cụ làm bánh chuyên nghiệp.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a id="footer-fb-link" href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 hover:bg-blue-600 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a id="footer-ig-link" href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-600 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-3">Liên Kết Nhanh</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-brand-400 transition">Trang Chủ</button></li>
+                        <li><button onclick="navigateTo('products')" class="hover:text-brand-400 transition">Sản Phẩm Phụ Liệu</button></li>
+                        <li><button onclick="navigateTo('loyalty')" class="hover:text-brand-400 transition">Tích Điểm & Đổi Quà</button></li>
+                        <li><button onclick="navigateTo('news')" class="hover:text-brand-400 transition">Tin Tức & Khuyến Mãi</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-3">Thông Tin Liên Hệ</h5>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-location-dot text-brand-500 mt-1"></i> <span id="footer-address"></span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-brand-500"></i> <span id="footer-phone"></span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-brand-500"></i> <span id="footer-email"></span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-globe text-brand-500"></i> <span>hongquyen.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500">
+                © 2026 HONG QUYEN CAKE (hongquyen.com). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOAST ==================== -->
+
+    <!-- Auth Modal (Login / Register) -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex border-b border-gray-200 mb-6">
+                <button id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-bold border-b-2 border-brand-600 text-brand-600">Đăng Nhập</button>
+                <button id="tab-register-btn" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-gray-500">Đăng Ký</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Email hoặc Số điện thoại</label>
+                    <input type="text" id="login-identifier" required placeholder="khachhang@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Mật khẩu</label>
+                    <input type="password" id="login-password" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md transition">Đăng Nhập</button>
+                
+                <!-- Quick Login Buttons -->
+                <div class="pt-4 border-t border-gray-100 space-y-2">
+                    <p class="text-xs text-center text-gray-500 font-medium">Trải nghiệm nhanh (1 chạm):</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="quickLogin('customer')" class="py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-user mr-1"></i> Khách Hàng Mẫu
+                        </button>
+                        <button type="button" onclick="quickLogin('admin')" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-crown mr-1"></i> Chủ Tiệm (Admin)
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Họ và tên *</label>
+                    <input type="text" id="reg-name" required placeholder="Nguyễn Văn A" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Email *</label>
+                    <input type="email" id="reg-email" required placeholder="email@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Số điện thoại *</label>
+                    <input type="tel" id="reg-phone" required placeholder="0901234567" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Mật khẩu *</label>
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md transition">Tạo Tài Khoản Thành Viên</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('product-detail-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="product-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- News Detail Modal -->
+    <div id="news-detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('news-detail-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="news-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. DEFAULT SEED DATA (Dữ liệu mẫu phong phú cho HONG QUYEN CAKE)
+        // =========================================================================
+        const DEFAULT_STATE = {
+            settings: {
+                storeName: "HONG QUYEN CAKE",
+                heroTitle: "Phụ Liệu Bánh Kem Chuyên Nghiệp - Nâng Tầm Tác Phẩm Của Bạn",
+                heroSubtitle: "Cung cấp đầy đủ hộp bánh kem, đế bánh, kem trang trí, nến và dụng cụ làm bánh cao cấp. Mua sắm tại cửa hàng & tích điểm đổi quà siêu hấp dẫn!",
+                brandStory: "Khởi nguồn từ niềm đam mê với nghệ thuật làm bánh ngọt, HONG QUYEN CAKE ra đời với sứ mệnh đồng hành cùng các thợ bánh và tiệm bánh trên khắp Việt Nam. Chúng tôi mang đến giải pháp phụ liệu toàn diện, thẩm mỹ cao và giá thành hợp lý nhất.",
+                ingredientsStory: "Mọi sản phẩm từ hộp bánh kem thực phẩm, đế bánh chịu lực đến kem topping và màu thực phẩm tại HONG QUYEN CAKE đều được tuyển chọn kỹ lưỡng, đạt tiêu chuẩn an toàn vệ sinh thực phẩm, giúp chiếc bánh của bạn luôn hoàn hảo khi đến tay khách hàng.",
+                pointRate: 10000, // 10.000đ = 1 điểm
+                phone: "0909 888 666",
+                email: "lienhe@hongquyen.com",
+                address: "123 Đường Bánh Kem, Quận 7, TP. Hồ Chí Minh",
+                facebook: "https://facebook.com",
+                instagram: "https://instagram.com"
+            },
+            products: [
+                { id: "p1", name: "Hộp Bánh Kem Xanh 25cm", price: 18000, category: "Hộp Bánh Kem", image: "https://placehold.co/400x300/228B22/FFFFFF?text=Hop+Banh+Kem+Xanh+25cm", desc: "Hộp bánh kem giấy ivory cao cấp màu xanh lá thương hiệu, có cửa sổ kính trong suốt, kích thước 25x25x18cm cực kỳ chắc chắn.", isHot: true, isNew: false, inStock: true, groupTag: "hop-banh-xanh" },
+                { id: "p2", name: "Hộp Bánh Kem Xanh Mint Cao Cấp", price: 22000, category: "Hộp Bánh Kem", image: "https://placehold.co/400x300/3EB489/FFFFFF?text=Hop+Banh+Xanh+Mint", desc: "Mẫu hộp thay thế hoàn hảo cho dòng hộp xanh truyền thống, tone xanh mint pastel sang trọng kèm quai xách tiện lợi.", isHot: false, isNew: true, inStock: true, groupTag: "hop-banh-xanh" },
+                { id: "p3", name: "Hộp Bánh Kem Trong Suốt 2 Tầng", price: 45000, category: "Hộp Bánh Kem", image: "https://placehold.co/400x300/1E8449/FFFFFF?text=Hop+Trong+Suot+2+Tang", desc: "Hộp mica trong suốt 2 tầng cao cấp, khoe trọn vẻ đẹp bánh kem sinh nhật, kèm đế trắng dày dặn.", isHot: true, isNew: true, inStock: true, groupTag: "hop-banh-xanh" },
+                { id: "p4", name: "Đế Bánh Vàng Ánh Kim 24cm (Lốc 10)", price: 35000, category: "Đế Bánh & Ruy Băng", image: "https://placehold.co/400x300/D4AF37/FFFFFF?text=De+Banh+Vang+Anh+Kim", desc: "Đế bánh cứng cáp phủ lớp vàng ánh kim chống thấm dầu, tăng vẻ sang trọng cho bánh kem.", isHot: true, isNew: false, inStock: true, groupTag: "de-banh" },
+                { id: "p5", name: "Ruy Băng Lụa In Chữ Happy Birthday", price: 28000, category: "Đế Bánh & Ruy Băng", image: "https://placehold.co/400x300/17693A/FFFFFF?text=Ruy+Bang+Lua+Cao+Cap", desc: "Cuộn ruy băng lụa dài 25m in chữ nhũ vàng sắc nét, dễ thắt nơ trang trí hộp bánh kem.", isHot: false, isNew: false, inStock: true, groupTag: "de-banh" },
+                { id: "p6", name: "Kem Topping Rich's Gold Label 907g", price: 82000, category: "Kem & Nguyên Liệu", image: "https://placehold.co/400x300/B48A1E/FFFFFF?text=Kem+Topping+Richs", desc: "Kem trang trí bánh kem Rich's Gold Label đứng form cực tốt, vị ngọt thanh béo nhẹ, dễ pha màu.", isHot: true, isNew: false, inStock: true, groupTag: "kem-topping" },
+                { id: "p7", name: "Whipping Cream Anchor 1 Lít", price: 145000, category: "Kem & Nguyên Liệu", image: "https://placehold.co/400x300/2E86C1/FFFFFF?text=Whipping+Anchor+1L", desc: "Kem sữa tươi động vật nguyên chất từ New Zealand, thơm ngậy tự nhiên cho bánh mousse và tiramisu.", isHot: false, isNew: true, inStock: true, groupTag: "kem-topping" },
+                { id: "p8", name: "Nến Sinh Nhật Ánh Kim Dài (Hộp 10 Cây)", price: 15000, category: "Đồ Trang Trí & Nến", image: "https://placehold.co/400x300/F59E0B/FFFFFF?text=Nen+Anh+Kim+Dai", desc: "Nến sinh nhật dáng dài sang trọng, không khói, màu vàng champagne và bạc lấp lánh.", isHot: true, isNew: false, inStock: true, groupTag: "trang-tri" },
+                { id: "p9", name: "Set Topper Vương Miện & Bóng Bay", price: 32000, category: "Đồ Trang Trí & Nến", image: "https://placehold.co/400x300/EC4899/FFFFFF?text=Topper+Vuong+Mien", desc: "Bộ phụ kiện cắm bánh kem vương miện ngọc trai kết hợp bóng bay mini tạo điểm nhấn lộng lẫy.", isHot: false, isNew: true, inStock: true, groupTag: "trang-tri" },
+                { id: "p10", name: "Bộ 12 Đui Bắt Kem Inox 304", price: 120000, category: "Dụng Cụ Làm Bánh", image: "https://placehold.co/400x300/4B5563/FFFFFF?text=Bo+12+Dui+Bat+Kem", desc: "Bộ đui bắt hoa, đui sò, đui lá bằng inox 304 không gỉ, đường nét sắc sảo, kèm đầu nối tiện dụng.", isHot: true, isNew: false, inStock: true, groupTag: "dung-cu" },
+                { id: "p11", name: "Bàn Xoay Bánh Kem Nhôm Đúc Nguyên Khối", price: 260000, category: "Dụng Cụ Làm Bánh", image: "https://placehold.co/400x300/374151/FFFFFF?text=Ban+Xoay+Nhom+Duc", desc: "Bàn xoay ổ bi trơn mượt, đế cao su chống trượt giúp chà láng bánh kem dễ dàng và chuẩn xác.", isHot: false, isNew: false, inStock: true, groupTag: "dung-cu" },
+                { id: "p12", name: "Túi Bắt Kem Dùng 1 Lần (Xấp 100 Cái)", price: 35000, category: "Dụng Cụ Làm Bánh", image: "https://placehold.co/400x300/059669/FFFFFF?text=Tui+Bat+Kem+100+Cai", desc: "Túi tam giác bắt kem dày dặn, chống bục rách, an toàn vệ sinh thực phẩm.", isHot: false, isNew: false, inStock: true, groupTag: "dung-cu" }
+            ],
+            users: [
+                { id: "u_admin", name: "Chủ Tiệm Hồng Quyên", email: "admin@hongquyen.com", phone: "0909888666", password: "admin123", role: "admin", points: 0, vouchers: [] },
+                { id: "u_cust1", name: "Nguyễn Minh Anh", email: "khachhang@gmail.com", phone: "0912345678", password: "123456", role: "customer", points: 245, vouchers: [
+                    { code: "HQ-SALE20", title: "Giảm 20.000đ cho đơn từ 200k", redeemedAt: "01/12/2026" }
+                ] },
+                { id: "u_cust2", name: "Trần Bảo Ngọc", email: "baongoc.bakery@gmail.com", phone: "0987654321", password: "123456", role: "customer", points: 520, vouchers: [] }
+            ],
+            orders: [
+                { id: "ord1", userId: "u_cust1", productId: "p1", productName: "Hộp Bánh Kem Xanh 25cm", qty: 50, totalAmount: 900000, pointsEarned: 90, date: "15/11/2026 09:30" },
+                { id: "ord2", userId: "u_cust1", productId: "p1", productName: "Hộp Bánh Kem Xanh 25cm", qty: 50, totalAmount: 900000, pointsEarned: 90, date: "28/11/2026 14:15" },
+                { id: "ord3", userId: "u_cust1", productId: "p6", productName: "Kem Topping Rich's Gold Label 907g", qty: 8, totalAmount: 656000, pointsEarned: 65, date: "05/12/2026 16:40" },
+                { id: "ord4", userId: "u_cust2", productId: "p4", productName: "Đế Bánh Vàng Ánh Kim 24cm (Lốc 10)", qty: 20, totalAmount: 700000, pointsEarned: 70, date: "02/12/2026 10:20" }
+            ],
+            news: [
+                { id: "n1", title: "THỨ 4 SIÊU SALE - GIẢM 20% TOÀN BỘ HỘP BÁNH KEM", date: "08/12/2026", image: "https://placehold.co/600x360/1E8449/FFFFFF?text=THU+4+SIEU+SALE+20%25", summary: "Chương trình ưu đãi định kỳ mỗi thứ 4 hàng tuần dành riêng cho thành viên HONG QUYEN CAKE. Giảm ngay 20% khi mua từ 20 hộp bánh kem!", content: "Nhằm tri ân các tiệm bánh và khách hàng thân thiết, HONG QUYEN CAKE chính thức triển khai chương trình THỨ 4 SIÊU SALE. Khi đến mua hàng trực tiếp tại cửa hàng vào ngày Thứ 4, quý khách sẽ được giảm ngay 20% cho tất cả các dòng Hộp Bánh Kem Xanh, Hộp Xanh Mint và Hộp Trong Suốt 2 Tầng, đồng thời vẫn được tích điểm thành viên đầy đủ!" },
+                { id: "n2", title: "RA MẮT DÒNG HỘP BÁNH KEM XANH MINT CAO CẤP 2026", date: "01/12/2026", image: "https://placehold.co/600x360/3EB489/FFFFFF?text=HOP+XANH+MINT+2026", summary: "Thiết kế tinh tế, chất liệu giấy thực phẩm siêu cứng cáp, tone màu xanh mint thời thượng giúp chiếc bánh của bạn nổi bật hơn bao giờ hết.", content: "HONG QUYEN CAKE tự hào giới thiệu mẫu Hộp Bánh Kem Xanh Mint Cao Cấp phiên bản 2026. Đây là lựa chọn thay thế tuyệt vời cho dòng hộp xanh truyền thống với thiết kế cửa sổ lớn, quai xách chịu lực đến 3kg và bề mặt phủ mờ chống bám vân tay." },
+                { id: "n3", title: "BÍ QUYẾT ĐÁNH KEM TOPPING ĐỨNG FORM KHÔNG BỊ RỖ", date: "20/11/2026", image: "https://placehold.co/600x360/D4AF37/FFFFFF?text=BI+QUYET+DANH+KEM", summary: "Chia sẻ kinh nghiệm bảo quản và đánh kem Rich's Gold Label chuẩn nhiệt độ giúp bề mặt bánh mịn mượt hoàn hảo.", content: "Để kem topping đạt độ bóng mịn và đứng form suốt cả ngày, bạn cần xả đông kem trong ngăn mát tủ lạnh (2-7 độ C) trước khi đánh. Luôn giữ âu đánh và que đánh thật lạnh, đánh ở tốc độ trung bình cho đến khi kem tạo chóp mềm là đạt chuẩn." }
+            ],
+            rewards: [
+                { id: "r1", title: "Voucher Giảm 20.000đ", pointsCost: 50, desc: "Áp dụng cho hóa đơn phụ liệu từ 200.000đ tại cửa hàng.", codePrefix: "HQ20K" },
+                { id: "r2", title: "Tặng 1 Lốc Nến Ánh Kim", pointsCost: 80, desc: "Đổi ngay 1 hộp nến sinh nhật ánh kim dài cao cấp miễn phí.", codePrefix: "HQNEN" },
+                { id: "r3", title: "Voucher Giảm 50.000đ", pointsCost: 120, desc: "Áp dụng cho hóa đơn phụ liệu từ 450.000đ tại cửa hàng.", codePrefix: "HQ50K" },
+                { id: "r4", title: "Tặng 10 Hộp Bánh Kem Xanh 25cm", pointsCost: 180, desc: "Quà tặng siêu hot dành cho tiệm bánh thân thiết.", codePrefix: "HQHOP10" },
+                { id: "r5", title: "Voucher Giảm 150.000đ VIP", pointsCost: 300, desc: "Ưu đãi đặc biệt cho thành viên hạng Vàng & VIP.", codePrefix: "HQ150K" }
+            ],
+            notifications: [
+                { id: "not1", targetUserId: "ALL", title: "🔥 Thứ 4 Siêu Sale - Giảm 20% Hộp Bánh Kem", message: "Đừng bỏ lỡ ưu đãi giảm 20% toàn bộ dòng Hộp Bánh Kem vào Thứ 4 tuần này tại cửa hàng HONG QUYEN CAKE!", date: "08/12/2026 08:00", readBy: [] },
+                { id: "not2", targetUserId: "u_cust1", title: "🎉 Cộng +65 điểm thưởng thành công", message: "Cảm ơn bạn đã mua 8 Kem Topping Rich's Gold Label 907g tại cửa hàng. Tài khoản của bạn đã được cộng +65 điểm.", date: "05/12/2026 16:40", readBy: [] }
+            ]
+        };
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT & FIRESTORE PERSISTENCE
+        // =========================================================================
+        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let currentUser = null; // Logged-in user object
+        let currentPage = 'home';
+        let currentCategory = 'Tất cả';
+        let currentAdminTab = 'dashboard';
+
+        let db = null;
+        let firestoreDocRef = null;
+        let isFirebaseReady = false;
+
+        async function initPersistence() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hongquyen-cake-app';
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    if (auth.currentUser) {
+                        // Strict Rule 1 Path: /artifacts/{appId}/public/data/store/main
+                        firestoreDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store', 'main');
+                        onSnapshot(firestoreDocRef, (snap) => {
+                            if (snap.exists() && snap.data().payload) {
+                                try {
+                                    const remoteData = JSON.parse(snap.data().payload);
+                                    appState = { ...DEFAULT_STATE, ...remoteData };
+                                    if (currentUser) {
+                                        currentUser = appState.users.find(u => u.id === currentUser.id) || currentUser;
+                                    }
+                                    renderAll();
+                                } catch (e) {
+                                    console.error("Parse error:", e);
+                                }
+                            } else {
+                                saveState(); // Seed initial data to Firestore
+                            }
+                            isFirebaseReady = true;
+                        }, (error) => {
+                            console.error("Firestore listener error:", error);
+                        });
+                    }
+                }
+            } catch (err) {
+                console.warn("Running in in-memory mode:", err);
+            }
+        }
+
+        async function saveState() {
+            renderAll();
+            if (firestoreDocRef) {
+                try {
+                    await setDoc(firestoreDocRef, { payload: JSON.stringify(appState), updatedAt: Date.now() });
+                } catch (e) {
+                    console.error("Error saving to Firestore:", e);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 3. HELPER UTILITIES
+        // =========================================================================
+        const formatVND = (amount) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount || 0);
+        const nowString = () => {
+            const d = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        };
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-brand-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-gray-800 text-white',
+                gold: 'bg-amber-500 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info',
+                gold: 'fa-crown'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold transform transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function getCustomerStats(userId) {
+            const userOrders = appState.orders.filter(o => o.userId === userId);
+            const totalQty = userOrders.reduce((sum, o) => sum + Number(o.qty), 0);
+            const totalSpent = userOrders.reduce((sum, o) => sum + Number(o.totalAmount), 0);
+
+            const byProduct = {};
+            userOrders.forEach(o => {
+                if (!byProduct[o.productId]) {
+                    byProduct[o.productId] = { productId: o.productId, productName: o.productName, qty: 0, spent: 0 };
+                }
+                byProduct[o.productId].qty += Number(o.qty);
+                byProduct[o.productId].spent += Number(o.totalAmount);
+            });
+
+            const list = Object.values(byProduct);
+            const mostBought = list.length ? [...list].sort((a, b) => b.qty - a.qty)[0] : null;
+            const highestSpent = list.length ? [...list].sort((a, b) => b.spent - a.spent)[0] : null;
+
+            return { userOrders, totalQty, totalSpent, mostBought, highestSpent };
+        }
+
+        function getMemberTier(points) {
+            if (points >= 1000) return { name: 'VIP', next: null, min: 1000, max: 1000, color: 'from-gray-900 via-amber-700 to-gold-500', badge: 'bg-gold-500 text-white' };
+            if (points >= 500) return { name: 'Vàng', next: 'VIP', min: 500, max: 1000, color: 'from-amber-500 to-yellow-500', badge: 'bg-yellow-500 text-white' };
+            if (points >= 200) return { name: 'Bạc', next: 'Vàng', min: 200, max: 500, color: 'from-slate-500 to-slate-400', badge: 'bg-slate-500 text-white' };
+            return { name: 'Thành viên', next: 'Bạc', min: 0, max: 200, color: 'from-brand-700 to-brand-500', badge: 'bg-brand-600 text-white' };
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION & AUTHENTICATION
+        // =========================================================================
+        window.navigateTo = function(page) {
+            if (page === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+                showToast('Vui lòng đăng nhập tài khoản Chủ Tiệm để vào trang Quản Trị!', 'error');
+                openAuthModal('login');
+                return;
+            }
+            currentPage = page;
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === page) {
+                    btn.classList.add('bg-brand-50', 'text-brand-700');
+                } else {
+                    btn.classList.remove('bg-brand-50', 'text-brand-700');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAll();
+        };
+
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        window.openAuthModal = function(tab = 'login') {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            switchAuthTab(tab);
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        window.switchAuthTab = function(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-brand-600 text-brand-600';
+                regBtn.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-gray-500';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-brand-600 text-brand-600';
+                loginBtn.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-gray-500';
+            }
+        };
+
+        window.handleLogin = function(e) {
+            e.preventDefault();
+            const idf = document.getElementById('login-identifier').value.trim().toLowerCase();
+            const pw = document.getElementById('login-password').value;
+            const user = appState.users.find(u => (u.email.toLowerCase() === idf || u.phone === idf) && u.password === pw);
+            if (!user) {
+                showToast('Email/SĐT hoặc mật khẩu không chính xác!', 'error');
+                return;
+            }
+            currentUser = user;
+            closeModal('auth-modal');
+            showToast(`Chào mừng ${user.name} quay trở lại!`, 'success');
+            if (user.role === 'admin') navigateTo('admin');
+            else renderAll();
+        };
+
+        window.quickLogin = function(role) {
+            const user = role === 'admin'
+                ? appState.users.find(u => u.role === 'admin')
+                : appState.users.find(u => u.email === 'khachhang@gmail.com');
+            if (user) {
+                currentUser = user;
+                closeModal('auth-modal');
+                showToast(`Đã đăng nhập nhanh: ${user.name}`, 'success');
+                if (role === 'admin') navigateTo('admin');
+                else renderAll();
+            }
+        };
+
+        window.handleRegister = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (appState.users.some(u => u.email.toLowerCase() === email || u.phone === phone)) {
+                showToast('Email hoặc số điện thoại này đã được đăng ký!', 'error');
+                return;
+            }
+            const newUser = {
+                id: 'u_' + Date.now(),
+                name, email, phone, password,
+                role: 'customer',
+                points: 10, // Quà chào mừng thành viên mới
+                vouchers: []
+            };
+            appState.users.push(newUser);
+            appState.notifications.unshift({
+                id: 'not_' + Date.now(),
+                targetUserId: newUser.id,
+                title: '🎁 Chào mừng thành viên mới!',
+                message: `Chúc mừng ${name} đã đăng ký thành công tài khoản HONG QUYEN CAKE. Bạn được tặng ngay +10 điểm khởi đầu!`,
+                date: nowString(),
+                readBy: []
+            });
+            currentUser = newUser;
+            saveState();
+            closeModal('auth-modal');
+            showToast('Đăng ký thành công! Bạn được tặng +10 điểm chào mừng.', 'gold');
+        };
+
+        window.handleLogout = function() {
+            currentUser = null;
+            showToast('Đã đăng xuất tài khoản.', 'info');
+            if (currentPage === 'admin') navigateTo('home');
+            else renderAll();
+        };
+
+        // =========================================================================
+        // 5. RENDERING FUNCTIONS
+        // =========================================================================
+        function renderAll() {
+            renderSettingsAndHeader();
+            if (currentPage === 'home') renderHomePage();
+            if (currentPage === 'products') renderProductsPage();
+            if (currentPage === 'loyalty') renderLoyaltyPage();
+            if (currentPage === 'news') renderNewsPage();
+            if (currentPage === 'notifications') renderNotificationsPage();
+            if (currentPage === 'history') renderHistoryPage();
+            if (currentPage === 'admin') renderAdminPage();
+        }
+
+        function renderSettingsAndHeader() {
+            const s = appState.settings;
+            document.getElementById('nav-store-name').textContent = s.storeName;
+            document.getElementById('hero-title').textContent = s.heroTitle;
+            document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+            document.getElementById('cms-brand-story').textContent = s.brandStory;
+            document.getElementById('cms-ingredients-story').textContent = s.ingredientsStory;
+            document.getElementById('home-point-rate-text').textContent = `${formatVND(s.pointRate)} = 1 Điểm thưởng`;
+            document.getElementById('footer-store-name').textContent = s.storeName;
+            document.getElementById('footer-address').textContent = s.address;
+            document.getElementById('footer-phone').textContent = s.phone;
+            document.getElementById('footer-email').textContent = s.email;
+            document.getElementById('footer-fb-link').href = s.facebook || '#';
+            document.getElementById('footer-ig-link').href = s.instagram || '#';
+
+            // Auth area
+            const authArea = document.getElementById('nav-auth-area');
+            const mobileAuth = document.getElementById('mobile-auth-area');
+            const adminBtn = document.getElementById('nav-admin-btn');
+            const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+
+            if (currentUser) {
+                if (currentUser.role === 'admin') {
+                    adminBtn.classList.remove('hidden');
+                    mobileAdminBtn.classList.remove('hidden');
+                } else {
+                    adminBtn.classList.add('hidden');
+                    mobileAdminBtn.classList.add('hidden');
+                }
+                authArea.innerHTML = `
+                    <div class="flex items-center gap-2 bg-brand-50 px-3 py-1.5 rounded-xl border border-brand-100">
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-gray-800 leading-tight">${currentUser.name}</p>
+                            <p class="text-[11px] font-semibold text-brand-600">${currentUser.role === 'admin' ? 'Chủ Tiệm' : currentUser.points + ' điểm'}</p>
+                        </div>
+                        <button onclick="handleLogout()" title="Đăng xuất" class="p-1.5 text-gray-500 hover:text-red-600 transition"><i class="fa-solid fa-right-from-bracket"></i></button>
+                    </div>
+                `;
+                mobileAuth.innerHTML = `
+                    <div class="flex items-center justify-between px-3 py-2">
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">${currentUser.name}</p>
+                            <p class="text-xs text-brand-600 font-semibold">${currentUser.role === 'admin' ? 'Chủ Tiệm' : currentUser.points + ' điểm'}</p>
+                        </div>
+                        <button onclick="handleLogout(); toggleMobileMenu()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">Đăng xuất</button>
+                    </div>
+                `;
+            } else {
+                adminBtn.classList.add('hidden');
+                mobileAdminBtn.classList.add('hidden');
+                authArea.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                        Đăng Nhập / Đăng Ký
+                    </button>
+                `;
+                mobileAuth.innerHTML = `
+                    <button onclick="openAuthModal('login'); toggleMobileMenu()" class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">Đăng Nhập / Đăng Ký</button>
+                `;
+            }
+
+            // Unread notifications badge
+            const unreadCount = getMyNotifications().filter(n => !isNotifRead(n)).length;
+            const badge = document.getElementById('nav-notif-badge');
+            const mBadge = document.getElementById('mobile-notif-badge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+                mBadge.textContent = unreadCount;
+                mBadge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                mBadge.classList.add('hidden');
+            }
+        }
+
+        function productCardHTML(p) {
+            return `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+                    <div class="relative overflow-hidden h-48 bg-gray-100">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/400x300/228B22/FFFFFF?text=HONG+QUYEN+CAKE'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            ${p.isHot ? '<span class="px-2.5 py-1 rounded-full bg-red-500 text-white text-[10px] font-extrabold uppercase shadow">HOT</span>' : ''}
+                            ${p.isNew ? '<span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-[10px] font-extrabold uppercase shadow">MỚI</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <span class="text-[11px] font-semibold text-brand-600 uppercase tracking-wide">${p.category}</span>
+                        <h4 class="font-bold text-gray-900 text-base mt-1 line-clamp-2">${p.name}</h4>
+                        <p class="text-xs text-gray-500 mt-1.5 line-clamp-2 flex-grow">${p.desc}</p>
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-lg font-extrabold text-brand-700">${formatVND(p.price)}</span>
+                            <button onclick="openProductDetail('${p.id}')" class="px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-bold transition">
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomePage() {
+            const featured = appState.products.filter(p => p.isHot).slice(0, 4);
+            document.getElementById('home-featured-products').innerHTML = featured.map(productCardHTML).join('');
+
+            const newsList = appState.news.slice(0, 3);
+            document.getElementById('home-news-list').innerHTML = newsList.map(n => `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col cursor-pointer" onclick="openNewsDetail('${n.id}')">
+                    <img src="${n.image}" onerror="this.src='https://placehold.co/600x360/1E8449/FFFFFF?text=HONG+QUYEN+NEWS'" class="w-full h-44 object-cover">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${n.date}</span>
+                        <h4 class="font-bold text-gray-900 mt-1.5 line-clamp-2 hover:text-brand-600 transition">${n.title}</h4>
+                        <p class="text-xs text-gray-500 mt-2 line-clamp-3 flex-grow">${n.summary}</p>
+                        <span class="text-brand-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Đọc tiếp <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const CATEGORIES = ['Tất cả', 'Sản phẩm HOT', 'Sản phẩm Mới', 'Hộp Bánh Kem', 'Đế Bánh & Ruy Băng', 'Kem & Nguyên Liệu', 'Đồ Trang Trí & Nến', 'Dụng Cụ Làm Bánh'];
+
+        window.selectCategory = function(cat) {
+            currentCategory = cat;
+            renderProductsPage();
+        };
+
+        window.renderProductsPage = function() {
+            const filterContainer = document.getElementById('product-category-filters');
+            filterContainer.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${currentCategory === cat ? 'bg-brand-600 text-white shadow-sm' : 'bg-gray-100 text-gray-700 hover:bg-brand-50 hover:text-brand-700'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const query = (document.getElementById('product-search-input')?.value || '').trim().toLowerCase();
+            let filtered = appState.products.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                if (!matchSearch) return false;
+                if (currentCategory === 'Tất cả') return true;
+                if (currentCategory === 'Sản phẩm HOT') return p.isHot;
+                if (currentCategory === 'Sản phẩm Mới') return p.isNew;
+                return p.category === currentCategory;
+            });
+
+            const grid = document.getElementById('products-grid');
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Không tìm thấy sản phẩm phù hợp.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(productCardHTML).join('');
+        };
+
+        window.openProductDetail = function(productId) {
+            const p = appState.products.find(x => x.id === productId);
+            if (!p) return;
+            const similar = appState.products.filter(x => x.id !== p.id && (x.groupTag === p.groupTag || x.category === p.category)).slice(0, 3);
+            document.getElementById('product-detail-body').innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6 items-start">
+                    <img src="${p.image}" onerror="this.src='https://placehold.co/400x300/228B22/FFFFFF?text=HONG+QUYEN+CAKE'" class="w-full h-64 object-cover rounded-2xl border border-gray-100">
+                    <div class="space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${p.category}</span>
+                        <h3 class="text-2xl font-extrabold text-gray-900">${p.name}</h3>
+                        <p class="text-2xl font-extrabold text-brand-600">${formatVND(p.price)}</p>
+                        <p class="text-xs font-semibold ${p.inStock ? 'text-green-600' : 'text-red-500'}">
+                            <i class="fa-solid ${p.inStock ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                            ${p.inStock ? 'Còn hàng tại cửa hàng' : 'Tạm hết hàng'}
+                        </p>
+                        <p class="text-sm text-gray-600 leading-relaxed pt-2">${p.desc}</p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 mt-3">
+                            <i class="fa-solid fa-crown text-amber-500 mr-1"></i>
+                            Mua sản phẩm này tại cửa hàng để được Chủ tiệm tích ngay <b>+${Math.max(1, Math.floor(p.price / appState.settings.pointRate))} điểm</b> mỗi sản phẩm!
+                        </div>
+                    </div>
+                </div>
+                ${similar.length ? `
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <h4 class="font-bold text-gray-900 mb-4">Sản phẩm tương tự / thay thế</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            ${similar.map(s => `
+                                <div onclick="openProductDetail('${s.id}')" class="cursor-pointer p-3 rounded-xl border border-gray-100 hover:border-brand-300 hover:shadow-sm transition flex items-center gap-3">
+                                    <img src="${s.image}" class="w-14 h-14 rounded-lg object-cover flex-shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-gray-800 truncate">${s.name}</p>
+                                        <p class="text-xs font-extrabold text-brand-600 mt-0.5">${formatVND(s.price)}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+        };
+
+        window.openNewsDetail = function(newsId) {
+            const n = appState.news.find(x => x.id === newsId);
+            if (!n) return;
+            document.getElementById('news-detail-body').innerHTML = `
+                <img src="${n.image}" onerror="this.src='https://placehold.co/600x360/1E8449/FFFFFF?text=HONG+QUYEN+NEWS'" class="w-full h-56 object-cover rounded-2xl mb-5">
+                <span class="text-xs text-gray-400 font-semibold"><i class="fa-regular fa-calendar mr-1"></i>${n.date}</span>
+                <h3 class="text-2xl font-extrabold text-gray-900 mt-1 mb-4">${n.title}</h3>
+                <p class="text-gray-700 leading-relaxed whitespace-pre-line text-sm sm:text-base">${n.content}</p>
+            `;
+            document.getElementById('news-detail-modal').classList.remove('hidden');
+        };
+
+        function renderNewsPage() {
+            document.getElementById('news-grid').innerHTML = appState.news.map(n => `
+                <div onclick="openNewsDetail('${n.id}')" class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col cursor-pointer">
+                    <img src="${n.image}" onerror="this.src='https://placehold.co/600x360/1E8449/FFFFFF?text=HONG+QUYEN+NEWS'" class="w-full h-48 object-cover">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs text-gray-400 font-medium">${n.date}</span>
+                        <h4 class="font-bold text-gray-900 text-lg mt-1 line-clamp-2">${n.title}</h4>
+                        <p class="text-sm text-gray-500 mt-2 line-clamp-3 flex-grow">${n.summary}</p>
+                        <span class="text-brand-600 font-bold text-xs mt-4">Xem chi tiết →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 6. LOYALTY & REWARDS PAGE
+        // =========================================================================
+        function renderLoyaltyPage() {
+            const memberArea = document.getElementById('loyalty-member-area');
+            const myVouchersSec = document.getElementById('my-vouchers-section');
+
+            if (!currentUser || currentUser.role === 'admin') {
+                memberArea.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-brand-100 shadow-sm">
+                        <i class="fa-solid fa-id-card text-5xl text-brand-500 mb-4"></i>
+                        <h3 class="text-xl font-extrabold text-gray-900">Đăng nhập tài khoản Khách Hàng để xem thẻ thành viên</h3>
+                        <p class="text-sm text-gray-500 mt-2 mb-5">Tích điểm mỗi lần mua phụ liệu tại cửa hàng và đổi hàng loạt quà tặng hấp dẫn.</p>
+                        <button onclick="openAuthModal('login')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md transition">Đăng Nhập / Đăng Ký Ngay</button>
+                    </div>
+                `;
+                myVouchersSec.classList.add('hidden');
+            } else {
+                const stats = getCustomerStats(currentUser.id);
+                const tier = getMemberTier(currentUser.points);
+                const pct = tier.next ? Math.min(100, Math.round(((currentUser.points - tier.min) / (tier.max - tier.min)) * 100)) : 100;
+
+                memberArea.innerHTML = `
+                    <div class="bg-gradient-to-r ${tier.color} rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider">Hạng ${tier.name}</span>
+                                    <span class="text-xs text-white/80">SĐT: ${currentUser.phone}</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold">${currentUser.name}</h3>
+                                <p class="text-xs text-white/80 mt-1">${currentUser.email}</p>
+                            </div>
+                            <div class="flex gap-4 sm:gap-6">
+                                <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-5 py-3 text-center">
+                                    <p class="text-xs text-white/80">Điểm hiện tại</p>
+                                    <p class="text-3xl font-extrabold text-yellow-200">${currentUser.points}</p>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-5 py-3 text-center">
+                                    <p class="text-xs text-white/80">SP đã mua</p>
+                                    <p class="text-3xl font-extrabold">${stats.totalQty}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span>Hạng hiện tại: ${tier.name}</span>
+                                <span>${tier.next ? `Cần thêm ${tier.max - currentUser.points} điểm để lên hạng ${tier.next}` : 'Bạn đã đạt hạng cao nhất (VIP)!'}</span>
+                            </div>
+                            <div class="w-full bg-black/25 rounded-full h-3 overflow-hidden">
+                                <div class="bg-yellow-300 h-3 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                myVouchersSec.classList.remove('hidden');
+                const vGrid = document.getElementById('my-vouchers-grid');
+                if (!currentUser.vouchers || !currentUser.vouchers.length) {
+                    vGrid.innerHTML = `<p class="text-sm text-gray-500 col-span-full">Bạn chưa đổi voucher nào. Hãy dùng điểm tích lũy để đổi quà bên trên!</p>`;
+                } else {
+                    vGrid.innerHTML = currentUser.vouchers.map(v => `
+                        <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-brand-300 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded">${v.code}</span>
+                                <h4 class="font-bold text-gray-900 text-sm mt-1">${v.title}</h4>
+                                <p class="text-[11px] text-gray-400 mt-0.5">Đổi ngày: ${v.redeemedAt}</p>
+                            </div>
+                            <i class="fa-solid fa-ticket text-2xl text-brand-500"></i>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Rewards Catalog
+            document.getElementById('rewards-grid').innerHTML = appState.rewards.map(r => `
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-lg"><i class="fa-solid fa-gift"></i></span>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">${r.pointsCost} điểm</span>
+                        </div>
+                        <h4 class="font-bold text-gray-900 text-base">${r.title}</h4>
+                        <p class="text-xs text-gray-500 mt-1.5">${r.desc}</p>
+                    </div>
+                    <button onclick="redeemReward('${r.id}')" class="mt-5 w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                        Đổi Điểm Ngay
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.redeemReward = function(rewardId) {
+            if (!currentUser || currentUser.role !== 'customer') {
+                showToast('Vui lòng đăng nhập tài khoản Khách Hàng để đổi quà!', 'error');
+                openAuthModal('login');
+                return;
+            }
+            const r = appState.rewards.find(x => x.id === rewardId);
+            if (!r) return;
+            if (currentUser.points < r.pointsCost) {
+                showToast(`Bạn cần thêm ${r.pointsCost - currentUser.points} điểm nữa để đổi quà này!`, 'error');
+                return;
+            }
+            currentUser.points -= r.pointsCost;
+            const code = `${r.codePrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+            if (!currentUser.vouchers) currentUser.vouchers = [];
+            currentUser.vouchers.unshift({ code, title: r.title, redeemedAt: nowString() });
+
+            appState.notifications.unshift({
+                id: 'not_' + Date.now(),
+                targetUserId: currentUser.id,
+                title: `🎁 Đổi quà thành công: ${r.title}`,
+                message: `Bạn đã dùng ${r.pointsCost} điểm để đổi "${r.title}". Mã voucher của bạn là: ${code}. Hãy đưa mã này cho chủ tiệm khi thanh toán!`,
+                date: nowString(),
+                readBy: []
+            });
+            saveState();
+            showToast(`Đổi quà thành công! Mã voucher: ${code}`, 'gold');
+        };
+
+        // =========================================================================
+        // 7. NOTIFICATIONS PAGE
+        // =========================================================================
+        function getMyNotifications() {
+            if (!currentUser) return appState.notifications.filter(n => n.targetUserId === 'ALL');
+            return appState.notifications.filter(n => n.targetUserId === 'ALL' || n.targetUserId === currentUser.id);
+        }
+
+        function isNotifRead(n) {
+            const uid = currentUser ? currentUser.id : 'guest';
+            return n.readBy && n.readBy.includes(uid);
+        }
+
+        function renderNotificationsPage() {
+            const list = getMyNotifications();
+            const container = document.getElementById('notifications-list');
+            if (!list.length) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-gray-500">Chưa có thông báo nào.</div>`;
+                return;
+            }
+            container.innerHTML = list.map(n => {
+                const read = isNotifRead(n);
+                return `
+                    <div onclick="markNotifRead('${n.id}')" class="cursor-pointer bg-white rounded-2xl p-5 border transition ${read ? 'border-gray-100 opacity-80' : 'border-brand-300 shadow-sm bg-brand-50/30'}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span class="mt-1 w-2.5 h-2.5 rounded-full flex-shrink-0 ${read ? 'bg-gray-300' : 'bg-red-500'}"></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm sm:text-base">${n.title}</h4>
+                                    <p class="text-sm text-gray-600 mt-1">${n.message}</p>
+                                    <span class="text-[11px] text-gray-400 mt-2 block">${n.date}</span>
+                                </div>
+                            </div>
+                            ${!read ? '<span class="text-[10px] font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-full whitespace-nowrap">Mới</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.markNotifRead = function(id) {
+            const uid = currentUser ? currentUser.id : 'guest';
+            const n = appState.notifications.find(x => x.id === id);
+            if (n && !n.readBy.includes(uid)) {
+                n.readBy.push(uid);
+                saveState();
+            }
+        };
+
+        window.markAllNotificationsRead = function() {
+            const uid = currentUser ? currentUser.id : 'guest';
+            getMyNotifications().forEach(n => {
+                if (!n.readBy.includes(uid)) n.readBy.push(uid);
+            });
+            saveState();
+            showToast('Đã đánh dấu tất cả thông báo là đã đọc.', 'info');
+        };
+
+        // =========================================================================
+        // 8. PURCHASE HISTORY & SMART RECOMMENDATIONS PAGE
+        // =========================================================================
+        function renderHistoryPage() {
+            const container = document.getElementById('history-content-area');
+            if (!currentUser || currentUser.role !== 'customer') {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm">
+                        <i class="fa-solid fa-clock-rotate-left text-5xl text-brand-500 mb-4"></i>
+                        <h3 class="text-xl font-extrabold text-gray-900">Đăng nhập để xem Lịch sử mua hàng</h3>
+                        <p class="text-sm text-gray-500 mt-2 mb-5">Xem lại toàn bộ đơn hàng đã tích điểm và nhận gợi ý sản phẩm thông minh dành riêng cho bạn.</p>
+                        <button onclick="openAuthModal('login')" class="px-6 py-3 rounded-xl bg-brand-600 text-white font-bold">Đăng Nhập Ngay</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const stats = getCustomerStats(currentUser.id);
+            let smartRecs = [];
+            if (stats.mostBought) {
+                const topProd = appState.products.find(p => p.id === stats.mostBought.productId);
+                if (topProd) {
+                    smartRecs = appState.products.filter(p => p.id !== topProd.id && (p.groupTag === topProd.groupTag || p.category === topProd.category)).slice(0, 4);
+                }
+            }
+
+            container.innerHTML = `
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-bold text-gray-400 uppercase">Tổng SP đã mua từ khi tạo TK</p>
+                        <p class="text-3xl font-extrabold text-brand-700 mt-2">${stats.totalQty} <span class="text-sm font-semibold text-gray-500">sản phẩm</span></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-bold text-gray-400 uppercase">Sản phẩm mua nhiều nhất</p>
+                        <p class="text-lg font-extrabold text-gray-900 mt-2 truncate">${stats.mostBought ? stats.mostBought.productName : 'Chưa có'}</p>
+                        <p class="text-xs text-brand-600 font-semibold mt-1">${stats.mostBought ? `Đã mua ${stats.mostBought.qty} sản phẩm` : ''}</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-bold text-gray-400 uppercase">Sản phẩm chi nhiều tiền nhất</p>
+                        <p class="text-lg font-extrabold text-gray-900 mt-2 truncate">${stats.highestSpent ? stats.highestSpent.productName : 'Chưa có'}</p>
+                        <p class="text-xs text-amber-600 font-semibold mt-1">${stats.highestSpent ? formatVND(stats.highestSpent.spent) : ''}</p>
+                    </div>
+                </div>
+
+                <!-- Smart Recommendations -->
+                ${smartRecs.length ? `
+                    <div class="bg-brand-50/70 border border-brand-200 rounded-3xl p-6 mb-8">
+                        <div class="mb-4">
+                            <span class="text-xs font-extrabold text-brand-700 uppercase tracking-wider"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Gợi Ý Dành Riêng Cho Bạn</span>
+                            <h3 class="text-xl font-extrabold text-gray-900 mt-1">Vì bạn thường mua "${stats.mostBought.productName}"</h3>
+                            <p class="text-xs text-gray-600 mt-0.5">Dưới đây là các sản phẩm tương tự hoặc thay thế cực kỳ phù hợp cho tiệm bánh của bạn:</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${smartRecs.map(productCardHTML).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Orders History Table -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-gray-100">
+                        <h3 class="font-bold text-gray-900">Chi Tiết Lịch Sử Tích Điểm Tại Cửa Hàng</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+                                <tr>
+                                    <th class="px-5 py-3">Ngày giờ</th>
+                                    <th class="px-5 py-3">Sản phẩm</th>
+                                    <th class="px-5 py-3 text-center">Số lượng</th>
+                                    <th class="px-5 py-3 text-right">Thành tiền</th>
+                                    <th class="px-5 py-3 text-right">Điểm cộng</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                ${stats.userOrders.length ? stats.userOrders.map(o => `
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-5 py-3.5 text-xs text-gray-500">${o.date}</td>
+                                        <td class="px-5 py-3.5 font-semibold text-gray-900">${o.productName}</td>
+                                        <td class="px-5 py-3.5 text-center font-bold">${o.qty}</td>
+                                        <td class="px-5 py-3.5 text-right font-semibold">${formatVND(o.totalAmount)}</td>
+                                        <td class="px-5 py-3.5 text-right font-extrabold text-brand-600">+${o.pointsEarned} đ</td>
+                                    </tr>
+                                `).join('') : `<tr><td colspan="5" class="px-5 py-8 text-center text-gray-400">Chưa có lịch sử mua hàng.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 9. ADMIN CMS DASHBOARD (TOÀN QUYỀN CHỦ TIỆM)
+        // =========================================================================
+        window.switchAdminTab = function(tab) {
+            currentAdminTab = tab;
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tab) {
+                    btn.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white transition';
+                } else {
+                    btn.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition';
+                }
+            });
+            renderAdminPage();
+        };
+
+        function renderAdminPage() {
+            const container = document.getElementById('admin-tab-content');
+            const customers = appState.users.filter(u => u.role === 'customer');
+
+            if (currentAdminTab === 'dashboard') {
+                const totalRev = appState.orders.reduce((s, o) => s + Number(o.totalAmount), 0);
+                const totalPts = appState.orders.reduce((s, o) => s + Number(o.pointsEarned), 0);
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <p class="text-xs font-bold text-gray-400 uppercase">Tổng Doanh Thu Ghi Nhận</p>
+                            <p class="text-2xl font-extrabold text-brand-700 mt-2">${formatVND(totalRev)}</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <p class="text-xs font-bold text-gray-400 uppercase">Tổng Khách Hàng Thành Viên</p>
+                            <p class="text-2xl font-extrabold text-gray-900 mt-2">${customers.length}</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <p class="text-xs font-bold text-gray-400 uppercase">Tổng Sản Phẩm</p>
+                            <p class="text-2xl font-extrabold text-gray-900 mt-2">${appState.products.length}</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <p class="text-xs font-bold text-gray-400 uppercase">Tổng Điểm Đã Phát</p>
+                            <p class="text-2xl font-extrabold text-amber-500 mt-2">${totalPts} điểm</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+                        <h3 class="font-bold text-gray-900 mb-4">Giao Dịch Tích Điểm Gần Nhất</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gray-50 text-xs text-gray-500 uppercase">
+                                    <tr><th class="p-3">Ngày</th><th class="p-3">Khách hàng</th><th class="p-3">Sản phẩm</th><th class="p-3 text-center">SL</th><th class="p-3 text-right">Tiền</th><th class="p-3 text-right">Điểm</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${appState.orders.slice(0, 8).map(o => {
+                                        const u = appState.users.find(x => x.id === o.userId);
+                                        return `<tr>
+                                            <td class="p-3 text-xs text-gray-500">${o.date}</td>
+                                            <td class="p-3 font-semibold">${u ? u.name : 'Khách'}</td>
+                                            <td class="p-3">${o.productName}</td>
+                                            <td class="p-3 text-center font-bold">${o.qty}</td>
+                                            <td class="p-3 text-right">${formatVND(o.totalAmount)}</td>
+                                            <td class="p-3 text-right font-bold text-brand-600">+${o.pointsEarned}</td>
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (currentAdminTab === 'customers') {
+                container.innerHTML = `
+                    <!-- Form Tích Điểm Tại Cửa Hàng -->
+                    <div class="bg-white rounded-2xl p-6 border border-brand-200 shadow-sm mb-8">
+                        <h3 class="text-lg font-extrabold text-brand-800 mb-4"><i class="fa-solid fa-cash-register mr-2"></i>Tích Điểm Cho Khách Khi Mua Tại Cửa Hàng</h3>
+                        <form onsubmit="adminAddPoints(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Chọn Khách Hàng (SĐT / Email)</label>
+                                <select id="ap-customer" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                                    ${customers.map(c => `<option value="${c.id}">${c.name} - ${c.phone}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Chọn Sản Phẩm</label>
+                                <select id="ap-product" onchange="updateAdminPointPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                                    ${appState.products.map(p => `<option value="${p.id}">${p.name} (${formatVND(p.price)})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Số Lượng</label>
+                                <input type="number" id="ap-qty" value="1" min="1" oninput="updateAdminPointPreview()" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition">
+                                    Xác Nhận Tích Điểm
+                                </button>
+                            </div>
+                        </form>
+                        <p id="ap-preview" class="text-xs font-semibold text-brand-700 mt-3"></p>
+                    </div>
+
+                    <!-- Danh sách Khách Hàng -->
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-gray-100"><h3 class="font-bold text-gray-900">Danh Sách Khách Hàng & Phân Tích Hành Vi</h3></div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gray-50 text-xs text-gray-500 uppercase">
+                                    <tr>
+                                        <th class="p-4">Khách hàng</th>
+                                        <th class="p-4 text-center">Điểm</th>
+                                        <th class="p-4 text-center">Tổng SL mua</th>
+                                        <th class="p-4">Món mua nhiều nhất</th>
+                                        <th class="p-4">Món chi nhiều nhất</th>
+                                        <th class="p-4 text-right">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${customers.map(c => {
+                                        const st = getCustomerStats(c.id);
+                                        return `<tr>
+                                            <td class="p-4">
+                                                <p class="font-bold text-gray-900">${c.name}</p>
+                                                <p class="text-xs text-gray-500">${c.phone} • ${c.email}</p>
+                                            </td>
+                                            <td class="p-4 text-center font-extrabold text-amber-600">${c.points}</td>
+                                            <td class="p-4 text-center font-bold">${st.totalQty}</td>
+                                            <td class="p-4 text-xs">${st.mostBought ? `<b>${st.mostBought.productName}</b> (${st.mostBought.qty})` : '-'}</td>
+                                            <td class="p-4 text-xs">${st.highestSpent ? `<b>${st.highestSpent.productName}</b> (${formatVND(st.highestSpent.spent)})` : '-'}</td>
+                                            <td class="p-4 text-right">
+                                                <button onclick="adminSendSmartSuggestion('${c.id}')" class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-bold transition">
+                                                    <i class="fa-solid fa-paper-plane mr-1"></i>Gửi Gợi Ý
+                                                </button>
+                                            </td>
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                updateAdminPointPreview();
+            }
+
+            else if (currentAdminTab === 'notify') {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm max-w-2xl">
+                        <h3 class="text-lg font-extrabold text-gray-900 mb-4"><i class="fa-solid fa-bullhorn text-brand-600 mr-2"></i>Gửi Thông Báo Khuyến Mãi / Sale Cho Khách</h3>
+                        <form onsubmit="adminSendNotification(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Đối tượng nhận</label>
+                                <select id="an-target" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                                    <option value="ALL">Tất cả khách hàng thành viên</option>
+                                    ${customers.map(c => `<option value="${c.id}">${c.name} (${c.phone})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Tiêu đề thông báo</label>
+                                <input type="text" id="an-title" required placeholder="VD: 🔥 Thứ 4 Siêu Sale - Giảm 20% Hộp Bánh Kem" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Nội dung chi tiết</label>
+                                <textarea id="an-message" rows="4" required placeholder="Nhập nội dung chương trình khuyến mãi..." class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition">Gửi Thông Báo Ngay</button>
+                        </form>
+                    </div>
+                `;
+            }
+
+            else if (currentAdminTab === 'products') {
+                container.innerHTML = `
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm h-fit">
+                            <h3 id="aprod-form-title" class="font-extrabold text-gray-900 mb-4">Thêm Sản Phẩm Mới</h3>
+                            <form onsubmit="adminSaveProduct(event)" class="space-y-3">
+                                <input type="hidden" id="aprod-id">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tên sản phẩm *</label>
+                                    <input type="text" id="aprod-name" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Giá (VNĐ) *</label>
+                                        <input type="number" id="aprod-price" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Danh mục</label>
+                                        <select id="aprod-cat" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                            ${CATEGORIES.slice(3).map(c => `<option value="${c}">${c}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Link Ảnh (URL)</label>
+                                    <input type="text" id="aprod-img" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Nhóm gợi ý thay thế (Tag)</label>
+                                    <input type="text" id="aprod-tag" placeholder="VD: hop-banh-xanh" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Mô tả sản phẩm</label>
+                                    <textarea id="aprod-desc" rows="3" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs font-bold text-gray-700">
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="aprod-hot"> Sản phẩm HOT</label>
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="aprod-new"> Sản phẩm Mới</label>
+                                </div>
+                                <div class="flex gap-2 pt-2">
+                                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">Lưu Sản Phẩm</button>
+                                    <button type="button" onclick="resetAdminProdForm()" class="px-3 py-2.5 rounded-xl bg-gray-100 text-gray-600 font-bold text-sm">Hủy</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-gray-100 font-bold text-gray-900">Danh Sách Sản Phẩm (${appState.products.length})</div>
+                            <div class="divide-y divide-gray-100 max-h-[600px] overflow-y-auto">
+                                ${appState.products.map(p => `
+                                    <div class="p-4 flex items-center justify-between gap-3 hover:bg-gray-50">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-sm text-gray-900 truncate">${p.name}</p>
+                                                <p class="text-xs text-gray-500">${p.category} • <b class="text-brand-600">${formatVND(p.price)}</b></p>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-1.5 flex-shrink-0">
+                                            <button onclick="adminEditProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold">Sửa</button>
+                                            <button onclick="adminDeleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">Xóa</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (currentAdminTab === 'news') {
+                container.innerHTML = `
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm h-fit">
+                            <h3 id="anews-form-title" class="font-extrabold text-gray-900 mb-4">Đăng Bài Viết Mới</h3>
+                            <form onsubmit="adminSaveNews(event)" class="space-y-3">
+                                <input type="hidden" id="anews-id">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tiêu đề bài viết *</label>
+                                    <input type="text" id="anews-title" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Ảnh bìa (URL)</label>
+                                    <input type="text" id="anews-img" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tóm tắt ngắn *</label>
+                                    <textarea id="anews-summary" rows="2" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Nội dung chi tiết *</label>
+                                    <textarea id="anews-content" rows="5" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">Lưu Bài Viết</button>
+                                    <button type="button" onclick="resetAdminNewsForm()" class="px-3 py-2.5 rounded-xl bg-gray-100 text-gray-600 font-bold text-sm">Hủy</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-gray-100 font-bold text-gray-900">Danh Sách Bài Viết (${appState.news.length})</div>
+                            <div class="divide-y divide-gray-100">
+                                ${appState.news.map(n => `
+                                    <div class="p-4 flex items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-sm text-gray-900 truncate">${n.title}</p>
+                                            <p class="text-xs text-gray-400">${n.date}</p>
+                                        </div>
+                                        <div class="flex gap-1.5 flex-shrink-0">
+                                            <button onclick="adminEditNews('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold">Sửa</button>
+                                            <button onclick="adminDeleteNews('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">Xóa</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (currentAdminTab === 'rewards') {
+                container.innerHTML = `
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm h-fit">
+                            <h3 class="font-extrabold text-gray-900 mb-4">Thêm Quà Đổi Điểm</h3>
+                            <form onsubmit="adminSaveReward(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tên quà / Voucher *</label>
+                                    <input type="text" id="arew-title" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Số điểm cần đổi *</label>
+                                    <input type="number" id="arew-cost" required min="1" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Mô tả điều kiện</label>
+                                    <textarea id="arew-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">Thêm Phần Quà</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-gray-100 font-bold text-gray-900">Danh Sách Quà Đổi Điểm (${appState.rewards.length})</div>
+                            <div class="divide-y divide-gray-100">
+                                ${appState.rewards.map(r => `
+                                    <div class="p-4 flex items-center justify-between gap-3">
+                                        <div>
+                                            <p class="font-bold text-sm text-gray-900">${r.title} <span class="text-amber-600">(${r.pointsCost} điểm)</span></p>
+                                            <p class="text-xs text-gray-500">${r.desc}</p>
+                                        </div>
+                                        <button onclick="adminDeleteReward('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">Xóa</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (currentAdminTab === 'settings') {
+                const s = appState.settings;
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm max-w-3xl">
+                        <h3 class="text-lg font-extrabold text-gray-900 mb-5"><i class="fa-solid fa-sliders text-brand-600 mr-2"></i>Chỉnh Sửa Toàn Bộ Nội Dung Trang Web</h3>
+                        <form onsubmit="adminSaveSettings(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tên Cửa Hàng</label>
+                                    <input type="text" id="set-name" value="${s.storeName}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tỷ lệ quy đổi (VNĐ = 1 điểm)</label>
+                                    <input type="number" id="set-rate" value="${s.pointRate}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Tiêu đề Banner Chính</label>
+                                <input type="text" id="set-hero-title" value="${s.heroTitle}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Mô tả Banner Chính</label>
+                                <textarea id="set-hero-sub" rows="2" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">${s.heroSubtitle}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Câu Chuyện Thương Hiệu</label>
+                                <textarea id="set-brand" rows="3" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">${s.brandStory}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Nguyên Liệu & Quy Trình</label>
+                                <textarea id="set-ing" rows="3" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">${s.ingredientsStory}</textarea>
+                            </div>
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Số Điện Thoại</label>
+                                    <input type="text" id="set-phone" value="${s.phone}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Email Liên Hệ</label>
+                                    <input type="text" id="set-email" value="${s.email}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Địa Chỉ</label>
+                                    <input type="text" id="set-address" value="${s.address}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Link Facebook</label>
+                                    <input type="text" id="set-fb" value="${s.facebook}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Link Instagram</label>
+                                    <input type="text" id="set-ig" value="${s.instagram}" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                            </div>
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition">Lưu Toàn Bộ Thay Đổi</button>
+                        </form>
+                    </div>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // 10. ADMIN ACTION HANDLERS
+        // =========================================================================
+        window.updateAdminPointPreview = function() {
+            const pId = document.getElementById('ap-product')?.value;
+            const qty = Number(document.getElementById('ap-qty')?.value || 1);
+            const p = appState.products.find(x => x.id === pId);
+            const el = document.getElementById('ap-preview');
+            if (p && el) {
+                const total = p.price * qty;
+                const pts = Math.max(1, Math.floor(total / appState.settings.pointRate));
+                el.innerHTML = `Thành tiền: <b>${formatVND(total)}</b> → Khách sẽ được cộng: <b class="text-amber-600">+${pts} điểm</b>`;
+            }
+        };
+
+        window.adminAddPoints = function(e) {
+            e.preventDefault();
+            const userId = document.getElementById('ap-customer').value;
+            const productId = document.getElementById('ap-product').value;
+            const qty = Number(document.getElementById('ap-qty').value);
+            const user = appState.users.find(u => u.id === userId);
+            const prod = appState.products.find(p => p.id === productId);
+            if (!user || !prod) return;
+
+            const totalAmount = prod.price * qty;
+            const pointsEarned = Math.max(1, Math.floor(totalAmount / appState.settings.pointRate));
+
+            user.points += pointsEarned;
+            appState.orders.unshift({
+                id: 'ord_' + Date.now(),
+                userId, productId,
+                productName: prod.name,
+                qty, totalAmount, pointsEarned,
+                date: nowString()
+            });
+            appState.notifications.unshift({
+                id: 'not_' + Date.now(),
+                targetUserId: userId,
+                title: `🎉 Cộng +${pointsEarned} điểm thưởng thành công`,
+                message: `Cảm ơn bạn đã mua ${qty} x ${prod.name} (${formatVND(totalAmount)}) tại cửa hàng. Tài khoản đã được cộng +${pointsEarned} điểm!`,
+                date: nowString(),
+                readBy: []
+            });
+            saveState();
+            showToast(`Đã tích +${pointsEarned} điểm cho ${user.name}!`, 'gold');
+        };
+
+        window.adminSendSmartSuggestion = function(userId) {
+            const user = appState.users.find(u => u.id === userId);
+            const st = getCustomerStats(userId);
+            if (!user) return;
+            let recText = "Hộp Bánh Kem Xanh Mint Cao Cấp";
+            if (st.mostBought) {
+                const topP = appState.products.find(p => p.id === st.mostBought.productId);
+                const alt = topP ? appState.products.find(p => p.id !== topP.id && p.groupTag === topP.groupTag) : null;
+                if (alt) recText = alt.name;
+            }
+            appState.notifications.unshift({
+                id: 'not_' + Date.now(),
+                targetUserId: userId,
+                title: `💡 Gợi ý riêng từ Chủ tiệm HONG QUYEN CAKE`,
+                message: `Chào ${user.name}, thấy bạn hay mua ${st.mostBought ? st.mostBought.productName : 'phụ liệu tại tiệm'}, cửa hàng gợi ý bạn thử ngay "${recText}" đang rất hot và có ưu đãi tốt!`,
+                date: nowString(),
+                readBy: []
+            });
+            saveState();
+            showToast(`Đã gửi gợi ý sản phẩm "${recText}" cho ${user.name}!`, 'success');
+        };
+
+        window.adminSendNotification = function(e) {
+            e.preventDefault();
+            const targetUserId = document.getElementById('an-target').value;
+            const title = document.getElementById('an-title').value.trim();
+            const message = document.getElementById('an-message').value.trim();
+            appState.notifications.unshift({
+                id: 'not_' + Date.now(),
+                targetUserId, title, message,
+                date: nowString(),
+                readBy: []
+            });
+            saveState();
+            showToast('Đã gửi thông báo thành công!', 'success');
+            e.target.reset();
+        };
+
+        window.adminSaveProduct = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('aprod-id').value;
+            const prodData = {
+                id: id || 'p_' + Date.now(),
+                name: document.getElementById('aprod-name').value.trim(),
+                price: Number(document.getElementById('aprod-price').value),
+                category: document.getElementById('aprod-cat').value,
+                image: document.getElementById('aprod-img').value.trim() || 'https://placehold.co/400x300/228B22/FFFFFF?text=HONG+QUYEN+CAKE',
+                groupTag: document.getElementById('aprod-tag').value.trim() || 'general',
+                desc: document.getElementById('aprod-desc').value.trim(),
+                isHot: document.getElementById('aprod-hot').checked,
+                isNew: document.getElementById('aprod-new').checked,
+                inStock: true
+            };
+            if (id) {
+                const idx = appState.products.findIndex(p => p.id === id);
+                if (idx !== -1) appState.products[idx] = prodData;
+                showToast('Đã cập nhật sản phẩm!', 'success');
+            } else {
+                appState.products.unshift(prodData);
+                showToast('Đã thêm sản phẩm mới!', 'success');
+            }
+            saveState();
+        };
+
+        window.adminEditProduct = function(id) {
+            const p = appState.products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('aprod-form-title').textContent = 'Chỉnh Sửa Sản Phẩm';
+            document.getElementById('aprod-id').value = p.id;
+            document.getElementById('aprod-name').value = p.name;
+            document.getElementById('aprod-price').value = p.price;
+            document.getElementById('aprod-cat').value = p.category;
+            document.getElementById('aprod-img').value = p.image;
+            document.getElementById('aprod-tag').value = p.groupTag;
+            document.getElementById('aprod-desc').value = p.desc;
+            document.getElementById('aprod-hot').checked = p.isHot;
+            document.getElementById('aprod-new').checked = p.isNew;
+        };
+
+        window.resetAdminProdForm = function() {
+            document.getElementById('aprod-form-title').textContent = 'Thêm Sản Phẩm Mới';
+            document.getElementById('aprod-id').value = '';
+            document.getElementById('aprod-name').value = '';
+            document.getElementById('aprod-price').value = '';
+            document.getElementById('aprod-img').value = '';
+            document.getElementById('aprod-tag').value = '';
+            document.getElementById('aprod-desc').value = '';
+            document.getElementById('aprod-hot').checked = false;
+            document.getElementById('aprod-new').checked = false;
+        };
+
+        window.adminDeleteProduct = function(id) {
+            appState.products = appState.products.filter(p => p.id !== id);
+            saveState();
+            showToast('Đã xóa sản phẩm.', 'info');
+        };
+
+        window.adminSaveNews = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('anews-id').value;
+            const newsData = {
+                id: id || 'n_' + Date.now(),
+                title: document.getElementById('anews-title').value.trim(),
+                image: document.getElementById('anews-img').value.trim() || 'https://placehold.co/600x360/1E8449/FFFFFF?text=HONG+QUYEN+NEWS',
+                summary: document.getElementById('anews-summary').value.trim(),
+                content: document.getElementById('anews-content').value.trim(),
+                date: nowString().split(' ')[0]
+            };
+            if (id) {
+                const idx = appState.news.findIndex(n => n.id === id);
+                if (idx !== -1) appState.news[idx] = newsData;
+                showToast('Đã cập nhật bài viết!', 'success');
+            } else {
+                appState.news.unshift(newsData);
+                showToast('Đã đăng bài viết mới!', 'success');
+            }
+            saveState();
+        };
+
+        window.adminEditNews = function(id) {
+            const n = appState.news.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('anews-form-title').textContent = 'Chỉnh Sửa Bài Viết';
+            document.getElementById('anews-id').value = n.id;
+            document.getElementById('anews-title').value = n.title;
+            document.getElementById('anews-img').value = n.image;
+            document.getElementById('anews-summary').value = n.summary;
+            document.getElementById('anews-content').value = n.content;
+        };
+
+        window.resetAdminNewsForm = function() {
+            document.getElementById('anews-form-title').textContent = 'Đăng Bài Viết Mới';
+            document.getElementById('anews-id').value = '';
+            document.getElementById('anews-title').value = '';
+            document.getElementById('anews-img').value = '';
+            document.getElementById('anews-summary').value = '';
+            document.getElementById('anews-content').value = '';
+        };
+
+        window.adminDeleteNews = function(id) {
+            appState.news = appState.news.filter(n => n.id !== id);
+            saveState();
+            showToast('Đã xóa bài viết.', 'info');
+        };
+
+        window.adminSaveReward = function(e) {
+            e.preventDefault();
+            appState.rewards.unshift({
+                id: 'r_' + Date.now(),
+                title: document.getElementById('arew-title').value.trim(),
+                pointsCost: Number(document.getElementById('arew-cost').value),
+                desc: document.getElementById('arew-desc').value.trim(),
+                codePrefix: 'HQGIFT'
+            });
+            saveState();
+            showToast('Đã thêm phần quà đổi điểm mới!', 'gold');
+        };
+
+        window.adminDeleteReward = function(id) {
+            appState.rewards = appState.rewards.filter(r => r.id !== id);
+            saveState();
+            showToast('Đã xóa phần quà.', 'info');
+        };
+
+        window.adminSaveSettings = function(e) {
+            e.preventDefault();
+            appState.settings = {
+                storeName: document.getElementById('set-name').value.trim(),
+                pointRate: Number(document.getElementById('set-rate').value) || 10000,
+                heroTitle: document.getElementById('set-hero-title').value.trim(),
+                heroSubtitle: document.getElementById('set-hero-sub').value.trim(),
+                brandStory: document.getElementById('set-brand').value.trim(),
+                ingredientsStory: document.getElementById('set-ing').value.trim(),
+                phone: document.getElementById('set-phone').value.trim(),
+                email: document.getElementById('set-email').value.trim(),
+                address: document.getElementById('set-address').value.trim(),
+                facebook: document.getElementById('set-fb').value.trim(),
+                instagram: document.getElementById('set-ig').value.trim()
+            };
+            saveState();
+            showToast('Đã lưu và cập nhật toàn bộ giao diện trang web!', 'success');
+        };
+
+        // =========================================================================
+        // 11. INITIALIZE APP ON LOAD
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initPersistence();
+        });
+    </script>
+</body>
+</html>
